@@ -1,0 +1,37 @@
+DO3D (Dynamic Object 3D Detector)
+Copyright 2026 KAIST U-AIM Lab
+
+This product is a derivative of LION, licensed under the Apache License 2.0:
+  LION: Linear Group RNN for 3D Object Detection in Point Clouds (NeurIPS 2024)
+  https://github.com/happinesslz/LION
+LION itself builds on OpenPCDet (Apache License 2.0):
+  https://github.com/open-mmlab/OpenPCDet
+
+DO3D is based on LION commit f7cbdf9 (https://github.com/happinesslz/LION).
+Summary of changes relative to that commit:
+
+  Added
+    pcdet/datasets/dynsuperclevr/            DynSuperCLEVR dataset loader and 3D AP metric
+    tools/cfgs/do3d_models/do3d_v1.0.yaml    DO3D V1.0 model configuration
+    tools/cfgs/dataset_configs/do3d_dynsuperclevr_dataset.yaml
+    tools/evaluate_dynsuperclevr.py          evaluation with metrics.json and RGB overlays
+    tools/dynsuperclevr_eval_outputs.py, tools/render_dynsuperclevr_predictions.py,
+    tools/dynsuperclevr_viewer.html          result formatting and rendering helpers
+    tools/dynsuperclevr_gradio_viewer.py, tools/view_dynsuperclevr_open3d.py
+                                             interactive result viewers
+    tools/run_train_do3d.sh, tools/run_eval_do3d.sh,
+    tools/run_view_dynsuperclevr_gradio.sh, tools/run_view_dynsuperclevr_browser.sh
+
+  Modified
+    pcdet/datasets/__init__.py               registers DynSuperCLEVRDataset
+    README.md                                replaced with DO3D documentation
+    .gitignore                               excludes local data, weights and build files
+
+  Removed
+    pcdet/models/dense_heads/target_assigner/.ipynb_checkpoints/  (editor backups)
+
+Third-party data and models used to build the training data (not distributed here):
+  DynSuperCLEVR dataset, Johns Hopkins University
+    https://github.com/XingruiWang/DynSuperCLEVR
+  Depth Anything 3 (monocular depth estimation)
+    https://github.com/ByteDance-Seed/Depth-Anything-3

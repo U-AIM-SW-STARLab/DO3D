@@ -1,0 +1,24 @@
+**__pycache__**
+**build**
+**egg-info**
+**dist**
+*.pyc
+venv/
+*.idea/
+*.so
+*.pth
+*.pkl
+*.zip
+*.bin
+.DS_Store
+output
+version.py
+
+# DO3D: local datasets, weights, build artifacts and outputs (never commit)
+data/dynsuperclevr
+data/DynSuperCLEVR
+checkpoints/
+*.o
+*.hwp
+.claude/
+.ipynb_checkpoints/
